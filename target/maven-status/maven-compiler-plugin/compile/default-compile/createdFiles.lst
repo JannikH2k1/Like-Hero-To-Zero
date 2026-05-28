@@ -1,0 +1,10 @@
+de\likeherotozero\service\CustomUserDetailsService.class
+de\likeherotozero\controller\LoginController.class
+de\likeherotozero\model\User.class
+de\likeherotozero\controller\AdminController.class
+de\likeherotozero\repository\Co2EmissionRepository.class
+de\likeherotozero\repository\UserRepository.class
+de\likeherotozero\LikeherotozeroApplication.class
+de\likeherotozero\controller\HomeController.class
+de\likeherotozero\config\SecurityConfig.class
+de\likeherotozero\model\Co2Emission.class

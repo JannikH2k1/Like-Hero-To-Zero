@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Like Hero To Zero</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+        .button {
+            background-color: lightblue;
+            color: black;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid #999;
+        }
+
+        .button:hover {
+            background-color: deepskyblue;
+        }
+
+        .button:visited {
+            color: black;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>Like Hero To Zero</h1>
+
+<a href="/login" class="button">Login</a>
+
+<br><br>
+
+<h2>CO2 Emissions 2024</h2>
+
+<form action="/" method="get">
+    <input type="text" name="suche" placeholder="Land suchen">
+    <button type="submit">Suche</button>
+</form>
+
+<p th:if="${message}" th:text="${message}"
+   style="color:red; font-weight:bold;">
+</p>
+
+<br>
+
+<table>
+
+    <tr>
+        <th>Country</th>
+        <th>Emission 2024 (Mton)</th>
+        <th>Percentage 2024</th>
+    </tr>
+
+    <tr th:each="emission : ${emissions}">
+        <td th:text="${emission.countryName}"></td>
+        <td th:text="${emission.emission2024}"></td>
+        <td th:text="${emission.percentage2024}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

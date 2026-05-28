@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Admin Area</title>
+    <style>
+
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        .button {
+            background-color: lightblue;
+            color: black;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid #999;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: deepskyblue;
+        }
+
+        .button:visited {
+            color: black;
+        }
+
+</style>
+</head>
+
+<body>
+
+<h1>Admin Area</h1>
+
+<form th:action="@{/logout}" method="post">
+
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}" />
+
+    <button type="submit" class="button">Logout</button>
+
+</form>
+
+<br>
+
+<a href="/admin/new" class="button">+ New Entry</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>Country</th>
+        <th>Emission</th>
+        <th>Percentage</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="e : ${emissions}">
+        <td th:text="${e.countryName}"></td>
+        <td th:text="${e.emission2024}"></td>
+        <td th:text="${e.percentage2024}"></td>
+        <td>
+            <a th:href="@{'/admin/edit/' + ${e.id}}"
+                class="button">
+                Edit
+            </a>
+
+            <a th:href="@{'/admin/delete/' + ${e.id}}"
+                class="button"
+                onclick="return confirm('Do you really want to delete this entry?')">
+                Delete
+            </a>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
